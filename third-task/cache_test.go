@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// Test cache biasa pake tipe string → string
+// test cache biasa pake tipe string -> string
 func TestSimpleCache_Generic(t *testing.T) {
 	cache := NewSimpleCache[string, string]()
 
@@ -24,18 +24,18 @@ func TestSimpleCache_Generic(t *testing.T) {
 	}
 }
 
-// Test cache TTL
+// test cache TTL
 func TestTTLCache_Generic(t *testing.T) {
 	cache := NewTTLCache[string, int]()
 
-	// Simpen angka 42, expired dalam 100ms
+	// simpan angka 42, expired dalam 100ms
 	cache.SetWithTTL("count", 42, 100*time.Millisecond)
 	val, ok := cache.Get("count")
 	if !ok || val != 42 {
 		t.Errorf("Belum expired, harusnya 42! Dapet %d", val)
 	}
 
-	// Tunggu sampe lewat 100ms
+	// tunggu sampe lewat 100ms
 	time.Sleep(150 * time.Millisecond)
 	_, ok = cache.Get("count")
 	if ok {
@@ -43,13 +43,13 @@ func TestTTLCache_Generic(t *testing.T) {
 	}
 }
 
-// Test dipake bareng-bareng (concurrent)
+// test dipake bareng-bareng (concurrent)
 func TestConcurrentAccess_Generic(t *testing.T) {
 	cache := NewTTLCache[string, string]()
 	const n = 1000
 	var wg sync.WaitGroup
 
-	// Bikin 10 goroutine yang nulis & baca barengan
+	// bikin 10 goroutine yang nulis & baca barengan
 	for i := 0; i < 10; i++ {
 		wg.Add(1)
 		go func(id int) {
@@ -63,6 +63,6 @@ func TestConcurrentAccess_Generic(t *testing.T) {
 		}(i)
 	}
 
-	wg.Wait() // Tunggu semua selesai
-	// Kalau nggak crash & nggak race → berarti aman!
+	wg.Wait() // tunggu semua selesai
+	// kalau nggak crash & nggak race -> berarti aman!
 }
